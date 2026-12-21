@@ -25,12 +25,14 @@
 [[headers]]
   for = "/css/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    # NOT immutable: no content-hashed filenames, so browsers must revalidate.
+    # Cache-busting happens via ?v=N query strings in the HTML (see README).
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/js/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[redirects]]
   from = "/home"

@@ -10,13 +10,15 @@ austynmccall-site/
 ├── zines.html          # Zines/Shop page
 ├── film.html           # Film photography gallery
 ├── meet-aus.html       # About/Contact page
+├── booking.html        # Booking page (conversational multi-step form)
 ├── netlify.toml        # Netlify deployment config
 ├── dev-server.py       # Local dev server (Netlify-style pretty URLs)
 ├── css/
 │   └── styles.css      # All styles (CSS custom properties, responsive)
 ├── js/
 │   ├── main.js         # Core functionality (nav, marquee, animations)
-│   └── film-gallery.js # Film page gallery loader
+│   ├── film-gallery.js # Film page gallery loader
+│   └── booking.js      # Booking page multi-step form
 ├── images/
 │   ├── hero-bg.jpg     # Hero background texture (504x378)
 │   ├── hero-fg.jpg     # Hero foreground artwork (1366x910)
@@ -86,6 +88,7 @@ Copy all files to your web server document root. Ensure:
 - Proper MIME types for `.woff2`, `.svg`, `.webp`
 - Gzip/Brotli compression enabled
 - Cache headers for static assets
+- **Note:** the booking form submits to Netlify Forms; on a self-hosted server, replace `submit()` in `js/booking.js` with your own endpoint
 
 ## 🎨 Customization
 
@@ -136,6 +139,7 @@ Edit the HTML files directly:
 - `zines.html` - Zine products (add/remove cards)
 - `film.html` - Gallery images (edit `filmImages` array in `js/film-gallery.js`)
 - `meet-aus.html` - Bio and contact text
+- `booking.html` - Booking flow (questions in HTML, logic in `js/booking.js`)
 
 ## ♿ Accessibility Features
 
@@ -200,6 +204,27 @@ For self-hosted images, place in `/images/film/` and use relative paths.
 ### Updating Bio
 
 Edit the `<p>` content in `meet-aus.html` under `.bio-text`.
+
+### Changing CSS or JavaScript
+
+Asset URLs carry a version query (`css/styles.css?v=2`, `js/main.js?v=2`, …).
+When you change a CSS or JS file, bump the version on every page that
+references it (e.g. `?v=2` → `?v=3`).
+
+Why: `netlify.toml` serves `/css/*` and `/js/*` with `must-revalidate` (not
+`immutable`, since filenames aren't content-hashed). That covers fresh
+visitors, but anyone who loaded the site while the old one-year-`immutable`
+policy was in place has a cached copy their browser will never revalidate —
+a new URL is the only way to reach them.
+
+### Booking Form
+
+The booking page (`booking.html`) is a conversational multi-step form adapted from paintcracking.com: one question per screen, Enter to advance, submitted at the end.
+
+- Questions live in `booking.html` (one `.booking-step` div per question); the count is mirrored by `TOTAL_QUESTIONS` in `js/booking.js`
+- Submissions go to **Netlify Forms** (AJAX POST to `/`). The hidden `<form name="booking">` stub in `booking.html` registers the form at deploy time — its field names must match the input `name` attributes
+- To move off Netlify later (e.g. self-hosted behind a Cloudflare tunnel), replace the `fetch` in `submit()` inside `js/booking.js` with your own endpoint — it is the only network-dependent piece
+- Step illustrations: add an `<img class="booking-step-image" src="..." alt="">` above a step's question when ready
 
 ## 📝 Migration Notes
 

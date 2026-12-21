@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Booking with Austyn McCall - a short conversation about your budget, placement, location and how to reach you">
+  <title>booking — austyn mccall</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="stylesheet" href="css/styles.css?v=2">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  
+  <header class="header" role="banner">
+    <div class="header-inner">
+      <div class="header-background"></div>
+      
+      <div class="header-display-desktop">
+        <div class="header-title-nav-wrapper">
+          <div class="header-title">
+            <a href="/" class="site-title" data-animation-role="header-element">austyn mccall</a>
+          </div>
+          
+          <nav class="header-nav" aria-label="Main navigation">
+            <ul class="header-nav-list">
+              <li class="header-nav-item">
+                <a href="/">Home</a>
+              </li>
+              <li class="header-nav-item">
+                <a href="/zines">Zines</a>
+              </li>
+              <li class="header-nav-item">
+                <a href="/film">Film</a>
+              </li>
+              <li class="header-nav-item">
+                <a href="/meet-aus">Meet Aus</a>
+              </li>
+              <li class="header-nav-item header-nav-item--active">
+                <a href="/booking">Booking</a>
+              </li>
+            </ul>
+          </nav>
+          
+          <div class="header-actions">
+            <a href="mailto:artbyaustyn@gmail.com" class="btn btn--border theme-btn--primary-inverse" data-animation-role="header-element">
+              Contact
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <button class="header-burger-btn burger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="burger-box">
+          <span class="burger-inner">
+            <span class="top-bun"></span>
+            <span class="patty"></span>
+            <span class="bottom-bun"></span>
+          </span>
+        </span>
+      </button>
+    </div>
+    
+    <div class="header-menu header-menu--folder-list" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+      <div class="header-menu-bg"></div>
+      <nav class="header-menu-nav">
+        <ul class="header-menu-nav-list">
+          <li class="header-menu-nav-item">
+            <a href="/">Home</a>
+          </li>
+          <li class="header-menu-nav-item">
+            <a href="/zines">Zines</a>
+          </li>
+          <li class="header-menu-nav-item">
+            <a href="/film">Film</a>
+          </li>
+          <li class="header-menu-nav-item">
+            <a href="/meet-aus">Meet Aus</a>
+          </li>
+          <li class="header-menu-nav-item header-menu-nav-item--active">
+            <a href="/booking">Booking</a>
+          </li>
+        </ul>
+        <div class="header-menu-cta">
+          <a href="mailto:artbyaustyn@gmail.com" class="btn theme-btn--primary">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" role="main">
+    <section class="page-section booking-section" aria-labelledby="booking-heading">
+      <div class="section-content">
+        <h1 id="booking-heading" class="visually-hidden">Booking</h1>
+
+        <!-- Step illustrations go here when ready: add
+             <img class="booking-step-image" src="..." alt=""> above a
+             step's question. -->
+
+        <div class="booking-flow" id="booking-flow">
+          <div class="booking-step is-active" data-step="1">
+            <label class="booking-question" for="booking-budget">What is your budget?</label>
+            <input class="booking-input" type="text" id="booking-budget" name="budget" placeholder="Enter amount" autocomplete="off">
+            <p class="booking-hint">press enter &#8629;</p>
+          </div>
+
+          <div class="booking-step" data-step="2">
+            <label class="booking-question" for="booking-placement">What is your ideal placement?</label>
+            <input class="booking-input" type="text" id="booking-placement" name="placement" placeholder="e.g. forearm, back, thigh" autocomplete="off">
+            <p class="booking-hint">press enter &#8629;</p>
+          </div>
+
+          <div class="booking-step" data-step="3">
+            <label class="booking-question" for="booking-location">Where are you located?</label>
+            <input class="booking-input" type="text" id="booking-location" name="location" placeholder="City, State/Country" autocomplete="off">
+            <p class="booking-hint">press enter &#8629;</p>
+          </div>
+
+          <div class="booking-step" data-step="4">
+            <label class="booking-question" for="booking-contact">What is your Instagram or Email?</label>
+            <input class="booking-input" type="text" id="booking-contact" name="contact" placeholder="@handle or email@example.com" autocomplete="off">
+            <p class="booking-hint">press enter &#8629;</p>
+          </div>
+
+          <div class="booking-step" data-step="5">
+            <p class="booking-question">Your response has been submitted.</p>
+            <a href="/" class="booking-back">back to home</a>
+          </div>
+
+          <p class="booking-error" id="booking-error" role="alert" hidden></p>
+
+          <noscript>
+            <p class="booking-error">This booking form needs JavaScript enabled — or you can email <a href="mailto:artbyaustyn@gmail.com">artbyaustyn@gmail.com</a> directly.</p>
+          </noscript>
+        </div>
+
+        <p class="visually-hidden" aria-live="polite" id="booking-status"></p>
+      </div>
+    </section>
+    
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-background">
+        <img src="images/hero-bg.jpg" alt="" aria-hidden="true">
+        <div class="footer-background-overlay"></div>
+      </div>
+      <div class="footer-content">
+        <div class="marquee" aria-label="Scrolling text">
+          <div class="marquee-inner">
+            <span class="marquee-item" aria-hidden="true">pitsofhell</span>
+            <span class="marquee-item" aria-hidden="true">&lt;3</span>
+            <span class="marquee-item" aria-hidden="true">pitsofhell</span>
+            <span class="marquee-item" aria-hidden="true">&lt;3</span>
+            <span class="marquee-item" aria-hidden="true">pitsofhell</span>
+            <span class="marquee-item" aria-hidden="true">&lt;3</span>
+          </div>
+        </div>
+        
+        <div class="footer-text">
+          <p>&nbsp;</p>
+        </div>
+        
+        <nav class="social-links" aria-label="Social links">
+          <a href="https://www.instagram.com/austynmccall/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+            <svg class="icon icon--instagram" viewBox="0 0 64 64" aria-hidden="true"><use href="images/social-sprite.svg#instagram-unauth-icon"></use></svg>
+          </a>
+          <a href="mailto:artbyaustyn@gmail.com" class="social-link" aria-label="Email">
+            <svg class="icon icon--email" viewBox="0 0 64 64" aria-hidden="true"><use href="images/social-sprite.svg#email-icon"></use></svg>
+          </a>
+        </nav>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Netlify Forms registration stub: Netlify scans published HTML for
+       forms at deploy time; this hidden form registers the "booking" name
+       so the AJAX submissions from js/booking.js are accepted. The field
+       names here must match what booking.js sends. -->
+  <form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="text" name="budget">
+    <input type="text" name="placement">
+    <input type="text" name="location">
+    <input type="text" name="contact">
+    <input type="text" name="bot-field">
+  </form>
+
+  <script src="js/main.js?v=2"></script>
+  <script src="js/booking.js?v=2"></script>
+</body>
+</html>
