@@ -11,6 +11,7 @@ austynmccall-site/
 ├── film.html           # Film photography gallery
 ├── meet-aus.html       # About/Contact page
 ├── booking.html        # Booking page (conversational multi-step form)
+├── .nojekyll           # Disable Jekyll processing on GitHub Pages
 ├── netlify.toml        # Netlify deployment config
 ├── dev-server.py       # Local dev server (Netlify-style pretty URLs)
 ├── css/
@@ -45,11 +46,12 @@ python3 dev-server.py 8000
 
 Then open http://localhost:8000
 
-> **Note:** avoid plain `python3 -m http.server` or `php -S` for this project.
-> The nav links use extensionless URLs (`/zines`, `/film`, `/meet-aus`) that
-> Netlify resolves to the matching `.html` files, but simple static servers
-> don't — you'll get 404s on every nav link. `dev-server.py` adds that
-> resolution locally so development matches production.
+> **Note:** nav links use relative `.html` paths (`zines.html`, …) so the site
+> works on GitHub Pages, any self-hosted server, and even under a subpath like
+> `username.github.io/repo-name/`. `dev-server.py` is still recommended: it
+> adds Netlify-style pretty URLs (`/zines` works too), simulates form POSTs so
+> the booking flow can be tested locally, and sends `no-store` so edits show
+> up immediately.
 
 ### Deploy to Netlify
 
@@ -80,6 +82,18 @@ Or connect your Git repository to Vercel.
 ### Deploy to GitHub Pages
 
 Enable GitHub Pages in repository settings, set source to main branch / root folder.
+
+GitHub Pages compatibility notes:
+
+- All internal links and assets use **relative paths**, so the site works at
+  `username.github.io` (user/org repo) and `username.github.io/repo-name/`
+  (project repo) alike, and on any self-hosted server
+- `.nojekyll` disables GitHub's Jekyll processing (unnecessary here, but
+  standard practice and harmless)
+- **Forms:** GitHub Pages serves static files only and cannot receive form
+  submissions (a POST to the site returns 405). The booking form needs an
+  external endpoint — see `submit()` in `js/booking.js`, the single swap point
+- Free tier requires a **public** repository; published site limit is 1 GB
 
 ### Self-Hosted (nginx/Apache)
 
