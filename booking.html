@@ -122,7 +122,8 @@
           </div>
 
           <div class="booking-step" data-step="5">
-            <p class="booking-question">Your response has been submitted.</p>
+            <p class="booking-question" id="booking-confirm-text">Your response has been submitted.</p>
+            <a href="#" class="booking-back" id="booking-confirm-link" hidden></a>
             <a href="./" class="booking-back">back to home</a>
           </div>
 
@@ -170,19 +171,7 @@
     </footer>
   </main>
 
-  <!-- Netlify Forms registration stub: Netlify scans published HTML for
-       forms at deploy time; this hidden form registers the "booking" name
-       so the AJAX submissions from js/booking.js are accepted. The field
-       names here must match what booking.js sends. -->
-  <form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden>
-    <input type="text" name="budget">
-    <input type="text" name="placement">
-    <input type="text" name="location">
-    <input type="text" name="contact">
-    <input type="text" name="bot-field">
-  </form>
-
   <script src="js/main.js?v=2"></script>
-  <script src="js/booking.js?v=2"></script>
+  <script src="js/booking.js?v=3"></script>
 </body>
 </html>

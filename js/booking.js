@@ -5,10 +5,16 @@
  * screen, Enter to advance, non-empty-only validation, single submission
  * at the end, then a confirmation step.
  *
- * Submission backend: Netlify Forms (AJAX POST to '/'). This is the only
- * network-dependent piece of the flow - if the site ever moves off Netlify
- * (e.g. self-hosted behind a Cloudflare tunnel), replace submit() with a
- * call to your own endpoint and nothing else needs to change.
+ * Submission backend is controlled by CONFIG below:
+ *
+ * - 'mailto' (current, test phase): the visitor's email client opens with a
+ *   pre-filled message. Works on any host (GitHub Pages, self-hosted, even
+ *   file://) with zero backend - delivery depends on the visitor sending it.
+ *
+ * - 'endpoint': POSTs the answers to CONFIG.endpoint as a urlencoded form
+ *   body - the shape nearly every form receiver accepts (your own small
+ *   backend on the homelab server, for example). Flip mode and set the
+ *   endpoint; nothing else in the flow changes.
  */
 
 (function() {
@@ -17,7 +23,13 @@
   // ==========================================================================
   // Configuration
   // ==========================================================================
-  const FORM_NAME = 'booking';
+  const CONFIG = {
+    mode: 'mailto',                    // 'mailto' | 'endpoint'
+    email: 'artbyaustyn@gmail.com',    // where mailto submissions go
+    endpoint: '',                      // e.g. 'https://forms.your-server/booking'
+    subject: 'Booking request',        // email subject / payload field
+  };
+
   const TOTAL_QUESTIONS = 4;
   const CONFIRMATION_STEP = TOTAL_QUESTIONS + 1;
 
@@ -36,6 +48,8 @@
   const steps = Array.from(document.querySelectorAll('.booking-step'));
   const errorEl = document.getElementById('booking-error');
   const statusEl = document.getElementById('booking-status');
+  const confirmTextEl = document.getElementById('booking-confirm-text');
+  const confirmLinkEl = document.getElementById('booking-confirm-link');
 
   function currentStepEl() {
     return steps.find(el => Number(el.dataset.step) === state.step);
@@ -65,7 +79,9 @@
       const question = stepEl?.querySelector('.booking-question')?.textContent || '';
       statusEl.textContent = step <= TOTAL_QUESTIONS
         ? `Step ${step} of ${TOTAL_QUESTIONS}: ${question}`
-        : 'Your response has been submitted.';
+        : (CONFIG.mode === 'mailto'
+            ? 'Email draft opened. Send it from your mail app to complete your booking request.'
+            : 'Your response has been submitted.');
     }
   }
 
@@ -111,9 +127,66 @@
   }
 
   // ==========================================================================
-  // Submission (Netlify Forms)
+  // Submission
   // ==========================================================================
-  async function submit() {
+  function buildBody() {
+    return [
+      `Budget: ${state.answers.budget || ''}`,
+      `Placement: ${state.answers.placement || ''}`,
+      `Location: ${state.answers.location || ''}`,
+      `Instagram or Email: ${state.answers.contact || ''}`,
+      '',
+      '(Sent via the booking form)',
+    ].join('\n');
+  }
+
+  function buildMailtoUrl() {
+    return `mailto:${CONFIG.email}`
+      + `?subject=${encodeURIComponent(CONFIG.subject)}`
+      + `&body=${encodeURIComponent(buildBody())}`;
+  }
+
+  function openMailto(url) {
+    // Anchor click is the most reliable way to hand off to a mail client.
+    const a = document.createElement('a');
+    a.href = url;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  function showConfirmation() {
+    if (CONFIG.mode === 'mailto') {
+      const url = buildMailtoUrl();
+      if (confirmTextEl) {
+        confirmTextEl.textContent = 'One last step: send the email that just opened in your mail app.';
+      }
+      if (confirmLinkEl) {
+        confirmLinkEl.href = url;
+        confirmLinkEl.textContent = "mail app didn't open? send it manually";
+        confirmLinkEl.hidden = false;
+      }
+      openMailto(url);
+    } else {
+      if (confirmTextEl) {
+        confirmTextEl.textContent = 'Your response has been submitted.';
+      }
+      if (confirmLinkEl) {
+        confirmLinkEl.hidden = true;
+      }
+    }
+
+    showStep(CONFIRMATION_STEP);
+
+    // Clear the inputs so a fresh visit (or back navigation) starts clean.
+    state.answers = {};
+    steps.forEach(el => {
+      const field = el.querySelector('.booking-input');
+      if (field) field.value = '';
+    });
+  }
+
+  async function submitToEndpoint() {
     state.submitting = true;
 
     const input = currentInput();
@@ -123,12 +196,11 @@
       input.placeholder = 'Submitting…';
     }
 
-    const body = new URLSearchParams({ 'form-name': FORM_NAME });
-    Object.entries(state.answers).forEach(([name, value]) => body.append(name, value));
-    body.append('bot-field', ''); // honeypot: present but empty
+    const body = new URLSearchParams(state.answers);
+    body.append('subject', CONFIG.subject);
 
     try {
-      const response = await fetch('/', {
+      const response = await fetch(CONFIG.endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: body.toString(),
@@ -138,17 +210,10 @@
         throw new Error(`Submission failed with status ${response.status}`);
       }
 
-      showStep(CONFIRMATION_STEP);
-
-      // Clear the inputs so a fresh visit (or back navigation) starts clean.
-      state.answers = {};
-      steps.forEach(el => {
-        const field = el.querySelector('.booking-input');
-        if (field) field.value = '';
-      });
+      showConfirmation();
     } catch (error) {
       console.error('Booking submission error:', error);
-      showError('Something went wrong sending your response. Please try again — or email artbyaustyn@gmail.com directly.');
+      showError(`Something went wrong sending your response. Please try again — or email ${CONFIG.email} directly.`);
 
       if (input) {
         input.disabled = false;
@@ -158,6 +223,13 @@
     } finally {
       state.submitting = false;
     }
+  }
+
+  function submit() {
+    if (CONFIG.mode === 'endpoint' && CONFIG.endpoint) {
+      return submitToEndpoint();
+    }
+    return showConfirmation(); // mailto mode is synchronous
   }
 
   // ==========================================================================

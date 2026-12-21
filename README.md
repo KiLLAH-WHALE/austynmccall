@@ -91,8 +91,9 @@ GitHub Pages compatibility notes:
 - `.nojekyll` disables GitHub's Jekyll processing (unnecessary here, but
   standard practice and harmless)
 - **Forms:** GitHub Pages serves static files only and cannot receive form
-  submissions (a POST to the site returns 405). The booking form needs an
-  external endpoint — see `submit()` in `js/booking.js`, the single swap point
+  submissions (a POST to the site returns 405). The booking form currently
+  uses a mailto fallback that works on any host; a real backend (e.g. a
+  self-hosted endpoint) is a `CONFIG` flip in `js/booking.js`
 - Free tier requires a **public** repository; published site limit is 1 GB
 
 ### Self-Hosted (nginx/Apache)
@@ -102,7 +103,7 @@ Copy all files to your web server document root. Ensure:
 - Proper MIME types for `.woff2`, `.svg`, `.webp`
 - Gzip/Brotli compression enabled
 - Cache headers for static assets
-- **Note:** the booking form submits to Netlify Forms; on a self-hosted server, replace `submit()` in `js/booking.js` with your own endpoint
+- **Note:** the booking form's backend is set in `CONFIG` at the top of `js/booking.js` (currently `mailto`; point `mode: 'endpoint'` at your own receiver when you run one)
 
 ## 🎨 Customization
 
@@ -236,8 +237,8 @@ a new URL is the only way to reach them.
 The booking page (`booking.html`) is a conversational multi-step form adapted from paintcracking.com: one question per screen, Enter to advance, submitted at the end.
 
 - Questions live in `booking.html` (one `.booking-step` div per question); the count is mirrored by `TOTAL_QUESTIONS` in `js/booking.js`
-- Submissions go to **Netlify Forms** (AJAX POST to `/`). The hidden `<form name="booking">` stub in `booking.html` registers the form at deploy time — its field names must match the input `name` attributes
-- To move off Netlify later (e.g. self-hosted behind a Cloudflare tunnel), replace the `fetch` in `submit()` inside `js/booking.js` with your own endpoint — it is the only network-dependent piece
+- **Current backend: `mailto`** (test phase) — on the last Enter the visitor's email client opens with a pre-filled message to `artbyaustyn@gmail.com`; delivery depends on them sending it. Works on any host with zero backend
+- **Future backend:** flip `CONFIG.mode` to `'endpoint'` and set `CONFIG.endpoint` in `js/booking.js` (e.g. a small form receiver on the homelab server) — the urlencoded fetch path is already written; nothing else changes
 - Step illustrations: add an `<img class="booking-step-image" src="..." alt="">` above a step's question when ready
 
 ## 📝 Migration Notes
