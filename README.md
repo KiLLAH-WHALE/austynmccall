@@ -132,10 +132,12 @@ Dark sections (hero, footer) use `.section-theme-dark` class which overrides:
 
 ### Fonts
 
-The site uses **Poppins** (weight 500) self-hosted from `/fonts/`. To change:
+The site uses **Poppins** self-hosted from `/fonts/` — latin subset, weights
+400/500/700 (SIL Open Font License 1.1, see `fonts/OFL.txt`), declared via
+`@font-face` at the top of `css/styles.css`. To change:
 
 1. Add new font files to `/fonts/`
-2. Update `@font-face` declarations in `css/styles.css`
+2. Update the `@font-face` declarations in `css/styles.css`
 3. Update `--font-family` variable
 
 ### Images

@@ -2,6 +2,9 @@
 .DS_Store
 Thumbs.db
 
+# OpenChamber panel output (screenshots etc.)
+.openchamber/
+
 # Editor / tooling
 .vscode/
 .idea/
