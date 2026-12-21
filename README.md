@@ -11,6 +11,7 @@ austynmccall-site/
 ├── film.html           # Film photography gallery
 ├── meet-aus.html       # About/Contact page
 ├── netlify.toml        # Netlify deployment config
+├── dev-server.py       # Local dev server (Netlify-style pretty URLs)
 ├── css/
 │   └── styles.css      # All styles (CSS custom properties, responsive)
 ├── js/
@@ -36,17 +37,17 @@ austynmccall-site/
 ### Local Development
 
 ```bash
-# Using Python 3
-python3 -m http.server 8000
-
-# Using Node.js (npx)
-npx serve .
-
-# Using PHP
-php -S localhost:8000
+# Recommended — mimics Netlify's pretty URLs (/zines serves zines.html)
+python3 dev-server.py 8000
 ```
 
 Then open http://localhost:8000
+
+> **Note:** avoid plain `python3 -m http.server` or `php -S` for this project.
+> The nav links use extensionless URLs (`/zines`, `/film`, `/meet-aus`) that
+> Netlify resolves to the matching `.html` files, but simple static servers
+> don't — you'll get 404s on every nav link. `dev-server.py` adds that
+> resolution locally so development matches production.
 
 ### Deploy to Netlify
 
