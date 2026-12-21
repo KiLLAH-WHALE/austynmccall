@@ -83,6 +83,11 @@ Or connect your Git repository to Vercel.
 
 Enable GitHub Pages in repository settings, set source to main branch / root folder.
 
+**Live test site:** https://killah-whale.github.io/austynmccall/ (repo
+`KiLLAH-WHALE/austynmccall`, public; every push to `main` redeploys
+automatically). This is the test deploy for sharing with friends; the real
+site will be self-hosted.
+
 GitHub Pages compatibility notes:
 
 - All internal links and assets use **relative paths**, so the site works at
