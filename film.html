@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Film photography by Austyn McCall">
+  <title>film — austyn mccall</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  
+  <header class="header" role="banner">
+    <div class="header-inner">
+      <div class="header-background"></div>
+      
+      <div class="header-display-desktop">
+        <div class="header-title-nav-wrapper">
+          <div class="header-title">
+            <a href="/" class="site-title" data-animation-role="header-element">austyn mccall</a>
+          </div>
+          
+          <nav class="header-nav" aria-label="Main navigation">
+            <ul class="header-nav-list">
+              <li class="header-nav-item">
+                <a href="/">Home</a>
+              </li>
+              <li class="header-nav-item">
+                <a href="/zines">Zines</a>
+              </li>
+              <li class="header-nav-item header-nav-item--active">
+                <a href="/film">Film</a>
+              </li>
+              <li class="header-nav-item">
+                <a href="/meet-aus">Meet Aus</a>
+              </li>
+            </ul>
+          </nav>
+          
+          <div class="header-actions">
+            <a href="mailto:artbyaustyn@gmail.com" class="btn btn--border theme-btn--primary-inverse" data-animation-role="header-element">
+              Contact
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <button class="header-burger-btn burger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="burger-box">
+          <span class="burger-inner">
+            <span class="top-bun"></span>
+            <span class="patty"></span>
+            <span class="bottom-bun"></span>
+          </span>
+        </span>
+      </button>
+    </div>
+    
+    <div class="header-menu header-menu--folder-list" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+      <div class="header-menu-bg"></div>
+      <nav class="header-menu-nav">
+        <ul class="header-menu-nav-list">
+          <li class="header-menu-nav-item">
+            <a href="/">Home</a>
+          </li>
+          <li class="header-menu-nav-item">
+            <a href="/zines">Zines</a>
+          </li>
+          <li class="header-menu-nav-item header-menu-nav-item--active">
+            <a href="/film">Film</a>
+          </li>
+          <li class="header-menu-nav-item">
+            <a href="/meet-aus">Meet Aus</a>
+          </li>
+        </ul>
+        <div class="header-menu-cta">
+          <a href="mailto:artbyaustyn@gmail.com" class="btn theme-btn--primary">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" role="main">
+    <section class="page-section film-section" aria-labelledby="film-heading">
+      <div class="section-content">
+        <h1 id="film-heading" class="visually-hidden">Film Photography</h1>
+        
+        <div class="film-gallery" role="list">
+          <div class="gallery-masonry" id="film-gallery">
+            <!-- Gallery images will be loaded via JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-background">
+        <img src="images/hero-bg.jpg" alt="" aria-hidden="true">
+        <div class="footer-background-overlay"></div>
+      </div>
+      <div class="footer-content">
+        <div class="marquee" aria-label="Scrolling text">
+          <div class="marquee-inner">
+            <span class="marquee-item" aria-hidden="true">pitsofhell</span>
+            <span class="marquee-item" aria-hidden="true">&lt;3</span>
+            <span class="marquee-item" aria-hidden="true">pitsofhell</span>
+            <span class="marquee-item" aria-hidden="true">&lt;3</span>
+            <span class="marquee-item" aria-hidden="true">pitsofhell</span>
+            <span class="marquee-item" aria-hidden="true">&lt;3</span>
+          </div>
+        </div>
+        
+        <div class="footer-text">
+          <p>&nbsp;</p>
+        </div>
+        
+        <nav class="social-links" aria-label="Social links">
+          <a href="https://www.instagram.com/austynmccall/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+            <svg class="icon icon--instagram" viewBox="0 0 64 64" aria-hidden="true"><use href="images/social-sprite.svg#instagram-unauth-icon"></use></svg>
+          </a>
+          <a href="mailto:artbyaustyn@gmail.com" class="social-link" aria-label="Email">
+            <svg class="icon icon--email" viewBox="0 0 64 64" aria-hidden="true"><use href="images/social-sprite.svg#email-icon"></use></svg>
+          </a>
+        </nav>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/film-gallery.js"></script>
+</body>
+</html>

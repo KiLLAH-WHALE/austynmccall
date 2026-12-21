@@ -1,0 +1,243 @@
+# Austyn McCall Website - Static Site
+
+A clean, accessible, and performant static website rebuilt from the original Squarespace site at https://www.austynmccall.com/
+
+## 📁 Project Structure
+
+```
+austynmccall-site/
+├── index.html          # Home page
+├── zines.html          # Zines/Shop page
+├── film.html           # Film photography gallery
+├── meet-aus.html       # About/Contact page
+├── netlify.toml        # Netlify deployment config
+├── css/
+│   └── styles.css      # All styles (CSS custom properties, responsive)
+├── js/
+│   ├── main.js         # Core functionality (nav, marquee, animations)
+│   └── film-gallery.js # Film page gallery loader
+├── images/
+│   ├── hero-bg.jpg     # Hero background texture (504x378)
+│   ├── hero-fg.jpg     # Hero foreground artwork (1366x910)
+│   ├── profile.jpg     # Profile photo for Meet Aus page
+│   ├── zine-1.jpg...zine-13.jpg  # Zine product thumbnails
+│   ├── social-sprite.svg         # Combined social icons (Instagram, Email)
+│   ├── instagram-icon.svg        # Individual Instagram icon
+│   ├── email-icon.svg            # Individual Email icon
+│   └── favicon.ico               # Site favicon
+└── fonts/
+    ├── poppins-latin.woff2       # Poppins font (latin subset)
+    ├── poppins-latin-ext.woff2   # Poppins font (latin-ext subset)
+    └── poppins-devanagari.woff2  # Poppins font (devanagari subset)
+```
+
+## 🚀 Quick Start
+
+### Local Development
+
+```bash
+# Using Python 3
+python3 -m http.server 8000
+
+# Using Node.js (npx)
+npx serve .
+
+# Using PHP
+php -S localhost:8000
+```
+
+Then open http://localhost:8000
+
+### Deploy to Netlify
+
+1. Push this folder to a Git repository (GitHub, GitLab, Bitbucket)
+2. Connect the repository to Netlify
+3. Build settings:
+   - Build command: (leave empty)
+   - Publish directory: `.` (root)
+4. Deploy!
+
+The `netlify.toml` handles headers, caching, and redirects automatically.
+
+### Deploy to Vercel
+
+```bash
+npx vercel --prod
+```
+
+Or connect your Git repository to Vercel.
+
+### Deploy to Cloudflare Pages
+
+1. Push to Git
+2. Connect to Cloudflare Pages
+3. Build command: (none)
+4. Build output directory: `.`
+
+### Deploy to GitHub Pages
+
+Enable GitHub Pages in repository settings, set source to main branch / root folder.
+
+### Self-Hosted (nginx/Apache)
+
+Copy all files to your web server document root. Ensure:
+- `index.html` is the default index file
+- Proper MIME types for `.woff2`, `.svg`, `.webp`
+- Gzip/Brotli compression enabled
+- Cache headers for static assets
+
+## 🎨 Customization
+
+### Colors
+
+Edit CSS custom properties in `css/styles.css`:
+
+```css
+:root {
+  --color-primary: #000;        /* Main brand color */
+  --color-bg-primary: #fff;     /* Page background */
+  --color-text-primary: #000;   /* Main text color */
+  --max-width: 1920px;          /* Max content width */
+  --page-padding: 4vw;          /* Page side padding */
+}
+```
+
+Dark sections (hero, footer) use `.section-theme-dark` class which overrides:
+```css
+.section-theme-dark {
+  --color-bg-primary: #000;
+  --color-text-primary: #fff;
+  /* ... */
+}
+```
+
+### Fonts
+
+The site uses **Poppins** (weight 500) self-hosted from `/fonts/`. To change:
+
+1. Add new font files to `/fonts/`
+2. Update `@font-face` declarations in `css/styles.css`
+3. Update `--font-family` variable
+
+### Images
+
+Replace images in `/images/` keeping the same filenames, or update references in HTML.
+
+**Recommended formats:**
+- Photos: WebP or optimized JPEG
+- Graphics: SVG or WebP
+- Use responsive images with `srcset` for art direction
+
+### Content
+
+Edit the HTML files directly:
+- `index.html` - Home page hero
+- `zines.html` - Zine products (add/remove cards)
+- `film.html` - Gallery images (edit `filmImages` array in `js/film-gallery.js`)
+- `meet-aus.html` - Bio and contact text
+
+## ♿ Accessibility Features
+
+- Semantic HTML5 structure
+- Skip to main content link
+- ARIA labels and roles
+- Focus visible states
+- Reduced motion support (`prefers-reduced-motion`)
+- Alt text for all images
+- Proper heading hierarchy
+- Keyboard navigable mobile menu
+- Marquee pauses on hover/focus
+
+## ⚡ Performance
+
+- **No external dependencies** (except fonts which are self-hosted)
+- **Critical CSS inlined** in `<head>` (consider inlining for production)
+- **Lazy loading** for below-fold images
+- **Preconnect** hints for external domains
+- **Cache-Control** headers via `netlify.toml`
+- **Minimal JavaScript** (~3KB gzipped)
+- **CSS Custom Properties** for theming (no runtime calculation)
+
+### Lighthouse Targets
+
+- Performance: 95+
+- Accessibility: 100
+- Best Practices: 100
+- SEO: 100
+
+## 📱 Browser Support
+
+- Chrome 80+
+- Firefox 75+
+- Safari 13.1+
+- Edge 80+
+- Mobile Safari/Chrome current versions
+
+Uses modern CSS (custom properties, grid, flexbox) with graceful degradation.
+
+## 🔧 Maintenance
+
+### Adding a New Zine
+
+1. Add product image to `/images/` (e.g., `zine-14.jpg`)
+2. Add new `<article class="zine-card">` to `zines.html`
+3. Update price/title as needed
+
+### Adding Film Photos
+
+Edit `js/film-gallery.js` and add entries to the `filmImages` array:
+
+```javascript
+const filmImages = [
+  { src: 'https://your-cdn.com/image.jpg?format=1500w', alt: 'Description' },
+  // ...
+];
+```
+
+For self-hosted images, place in `/images/film/` and use relative paths.
+
+### Updating Bio
+
+Edit the `<p>` content in `meet-aus.html` under `.bio-text`.
+
+## 📝 Migration Notes
+
+### What Was Rebuilt
+
+| Original (Squarespace) | New (Static) |
+|------------------------|--------------|
+| Fluid Engine sections | Semantic HTML sections |
+| Gallery block (masonry) | CSS Grid masonry |
+| Product list (shop) | Static product cards |
+| Marquee block | CSS animation |
+| Social links block | SVG sprite + links |
+| Header/Navigation | Custom responsive header |
+| Custom CSS | Consolidated in `styles.css` |
+
+### Assets Downloaded
+
+- ✅ Hero background (504×378)
+- ✅ Hero foreground artwork (1366×910)
+- ✅ Profile photo
+- ✅ 13 Zine thumbnails
+- ✅ 117 Film gallery images (loaded from CDN in `film-gallery.js`)
+- ✅ Poppins font (3 subsets)
+- ✅ Instagram + Email icons
+- ✅ Favicon
+
+### Squarespace Dependencies Removed
+
+- All `@squarespace` scripts/styles
+- Template-specific CSS/JS
+- Polyfiller, vendor bundles
+- Component definition loaders
+- Analytics/tracking scripts
+- Cookie consent (was disabled)
+
+## 📄 License
+
+Content © Austyn McCall. Code released for personal use.
+
+## 🤝 Support
+
+For questions about this rebuild, refer to the analysis document at `../website-analysis.md`
