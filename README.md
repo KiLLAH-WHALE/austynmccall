@@ -33,8 +33,8 @@ austynmccall-site/
     ├── poppins-latin-400.woff2        # Poppins 400/500/700 - display face
     ├── poppins-latin-500.woff2        # (marquee, booking questions)
     ├── poppins-latin-700.woff2
-    ├── ibm-plex-mono-latin-400.woff2  # IBM Plex Mono 400/500 - UI voice
-    ├── ibm-plex-mono-latin-500.woff2  # (wordmark, corner nav, body)
+    ├── space-grotesk-latin-400.woff2  # Space Grotesk 400/500 - UI voice
+    ├── space-grotesk-latin-500.woff2  # (wordmark, corner nav, body)
     └── OFL-*.txt                      # font licenses (SIL OFL 1.1)
 ```
 
@@ -146,7 +146,7 @@ in `/fonts/OFL-*.txt`), declared via `@font-face` at the top of
 
 - `--font-display` — **Poppins** 400/500/700: the display anchor (marquee,
   booking questions)
-- `--font-ui` — **IBM Plex Mono** 400/500: the voice for the wordmark, corner
+- `--font-ui` — **Space Grotesk** 400/500: the voice for the wordmark, corner
   nav and body text
 
 To change a voice: add the font files, add its `@font-face` blocks, and point
