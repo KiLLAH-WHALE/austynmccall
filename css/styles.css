@@ -785,6 +785,9 @@ p {
   transition: transform var(--transition-normal);
   break-inside: avoid;
   margin-bottom: var(--space-md);
+  /* quiet placeholder while a photo decodes, so mid-load cards
+     read as loading, not broken */
+  background: rgba(0, 0, 0, 0.06);
 }
 
 .gallery-item:hover {
