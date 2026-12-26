@@ -175,26 +175,6 @@
   }
 
   // ==========================================================================
-  // Active Nav Highlighting
-  // ==========================================================================
-  function initActiveNav() {
-    const currentPath = window.location.pathname;
-    const navLinks = document.querySelectorAll('.header-nav-item a, .header-menu-nav-item a');
-    
-    navLinks.forEach(link => {
-      const href = link.getAttribute('href');
-      const linkPath = new URL(href, window.location.origin).pathname;
-      
-      // Check for exact match or if current path starts with link path (for subpages)
-      if (href === '/' && currentPath === '/') {
-        link.closest('.header-nav-item, .header-menu-nav-item')?.classList.add('header-nav-item--active');
-      } else if (href !== '/' && currentPath.startsWith(linkPath)) {
-        link.closest('.header-nav-item, .header-menu-nav-item')?.classList.add('header-nav-item--active');
-      }
-    });
-  }
-
-  // ==========================================================================
   // Initialize All
   // ==========================================================================
   function init() {
@@ -209,7 +189,6 @@
     initSmoothScroll();
     initScrollAnimations();
     initLazyLoading();
-    initActiveNav();
     
     // Add loaded class to body for CSS transitions
     document.body.classList.add('js-loaded');
