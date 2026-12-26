@@ -1232,7 +1232,27 @@ html {
 }
 
 .booking-close {
-  margin: 0 auto var(--space-xl);
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  width: 2.4rem;
+  height: 2.4rem;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid var(--color-text-primary);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--font-size-lg);
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.booking-close:hover,
+.booking-close:focus-visible {
+  background: var(--color-text-primary);
+  color: var(--color-bg-primary);
 }
 
 .booking-open:hover,
@@ -1244,6 +1264,7 @@ html {
 /* the box shrink-wraps the flow: just enough room for the text,
    a little border, matching the other white rectangles */
 .booking-panel {
+  position: relative;
   background: var(--color-white);
   border: 1px solid var(--color-text-primary);
   padding: var(--space-xl);
