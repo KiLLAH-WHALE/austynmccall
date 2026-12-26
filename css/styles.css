@@ -981,7 +981,7 @@ p {
    bottom-center slot. The old header/footer rules above are unused here.
    ========================================================================== */
 .corner-nav-title {
-  position: fixed;
+  position: absolute;
   top: 14px;
   left: 50%;
   transform: translateX(-50%);
@@ -1017,7 +1017,7 @@ p {
 .corner-br { bottom: 14px; right: 22px; }
 
 .corner-nav-social {
-  position: fixed;
+  position: absolute;
   top: 44px;
   left: 50%;
   transform: translateX(-50%);
