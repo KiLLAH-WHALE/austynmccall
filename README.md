@@ -30,9 +30,12 @@ austynmccall-site/
 │   ├── email-icon.svg            # Individual Email icon
 │   └── favicon.ico               # Site favicon
 └── fonts/
-    ├── poppins-latin.woff2       # Poppins font (latin subset)
-    ├── poppins-latin-ext.woff2   # Poppins font (latin-ext subset)
-    └── poppins-devanagari.woff2  # Poppins font (devanagari subset)
+    ├── poppins-latin-400.woff2        # Poppins 400/500/700 - display face
+    ├── poppins-latin-500.woff2        # (marquee, booking questions)
+    ├── poppins-latin-700.woff2
+    ├── ibm-plex-mono-latin-400.woff2  # IBM Plex Mono 400/500 - UI voice
+    ├── ibm-plex-mono-latin-500.woff2  # (wordmark, corner nav, body)
+    └── OFL-*.txt                      # font licenses (SIL OFL 1.1)
 ```
 
 ## 🚀 Quick Start
@@ -137,13 +140,17 @@ Dark sections (hero, footer) use `.section-theme-dark` class which overrides:
 
 ### Fonts
 
-The site uses **Poppins** self-hosted from `/fonts/` — latin subset, weights
-400/500/700 (SIL Open Font License 1.1, see `fonts/OFL.txt`), declared via
-`@font-face` at the top of `css/styles.css`. To change:
+Two self-hosted families (latin subsets, SIL Open Font License 1.1 — licenses
+in `/fonts/OFL-*.txt`), declared via `@font-face` at the top of
+`css/styles.css` and wired through two tokens in `:root`:
 
-1. Add new font files to `/fonts/`
-2. Update the `@font-face` declarations in `css/styles.css`
-3. Update `--font-family` variable
+- `--font-display` — **Poppins** 400/500/700: the display anchor (marquee,
+  booking questions)
+- `--font-ui` — **IBM Plex Mono** 400/500: the voice for the wordmark, corner
+  nav and body text
+
+To change a voice: add the font files, add its `@font-face` blocks, and point
+the matching token at it. Bump the `styles.css?v=` version when you do.
 
 ### Images
 
@@ -240,6 +247,13 @@ Why: `netlify.toml` serves `/css/*` and `/js/*` with `must-revalidate` (not
 visitors, but anyone who loaded the site while the old one-year-`immutable`
 policy was in place has a cached copy their browser will never revalidate —
 a new URL is the only way to reach them.
+
+### Navigation
+
+The site uses a **corner navigation**: four links pinned to the viewport
+corners (`.corner-tl/-tr/-bl/-br` in `css/styles.css`), the wordmark fixed
+top-center, social icons under it, and the marquee fixed bottom-center.
+Pages are single-viewport; content scrolls under the pinned chrome.
 
 ### Booking Form
 
