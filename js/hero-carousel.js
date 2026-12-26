@@ -4,7 +4,7 @@
  * The landing artwork shows first, then the film photography list
  * (js/film-images.js), crossfading and looping back to the landing image.
  *
- * - one image per DWELL_MS, crossfade owned by CSS (.hero-layer transition)
+ * - one image per DWELL_MS, hard cut between images (no fade)
  * - the next image loads while the current one is still showing
  * - rotation pauses while the pointer is over, or focus is inside, the hero
  * - prefers-reduced-motion: no rotation at all (static landing image)
@@ -83,8 +83,9 @@
     incoming.src = entry.src;
 
     if (incoming.complete && incoming.naturalWidth > 0) {
-      // Already cached: swap on the next frame so the fade still runs.
-      requestAnimationFrame(swap);
+      // Already cached: swap directly. (No rAF here: it never fires in
+      // background tabs, which would stall the rotation.)
+      swap();
     } else {
       incoming.addEventListener('load', swap, { once: true });
       incoming.addEventListener('error', () => {

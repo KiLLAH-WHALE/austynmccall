@@ -539,8 +539,8 @@ p {
   opacity: 0;
 }
 
-/* Hero rotation: two stacked layers crossfading in place (js/hero-carousel.js).
-   The fade duration here must match the feel of the DWELL_MS constant. */
+/* Hero rotation: two stacked layers in place, hard cut between images
+   (no fade). js/hero-carousel.js drives the swap. */
 .hero-image-wrapper {
   max-width: 90%;
   margin: 0 auto;
@@ -555,7 +555,6 @@ p {
   max-height: 82vh;
   object-fit: contain;
   opacity: 0;
-  transition: opacity 700ms ease;
 }
 
 .hero-layer.is-active {
