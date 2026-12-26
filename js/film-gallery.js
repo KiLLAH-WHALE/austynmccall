@@ -77,6 +77,12 @@
       else {
         img.addEventListener('load', sizeCollage, { once: true });
       }
+
+      // the placeholder tint is a loading cue only: once the photo paints,
+      // the card's reserved air blends back into the field
+      const clearTint = () => { figure.style.background = 'transparent'; };
+      if (img.complete && img.naturalWidth) clearTint();
+      else img.addEventListener('load', clearTint, { once: true });
       
       figure.appendChild(img);
       fragment.appendChild(figure);
