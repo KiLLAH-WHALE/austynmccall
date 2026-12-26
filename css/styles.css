@@ -1282,33 +1282,11 @@ html {
 .booking-open[hidden] {
   display: none;
 }
-/* film collage: patchwork of varied widths - dense grid with per-photo
-   row spans (js), no borders, no hover zoom. The tattoo grid keeps the
-   column masonry. */
-.gallery-masonry.collage {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-auto-rows: 10px;
-  grid-auto-flow: row dense;
-  gap: var(--space-md);
-}
-
-@media (min-width: 640px) {
-  .gallery-masonry.collage {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.collage .gallery-item {
+/* film gallery: borderless and static (the tattoo grid keeps its borders) */
+.film-gallery .gallery-item {
   border: none;
-  margin-bottom: 0;
 }
 
-.collage .gallery-item:hover img {
+.film-gallery .gallery-item:hover img {
   transform: none;
-}
-@media (min-width: 1024px) {
-  .gallery-masonry.collage {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
