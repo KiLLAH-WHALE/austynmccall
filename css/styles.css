@@ -1074,3 +1074,8 @@ body {
   background-image: url("../images/hero-bg.jpg");
   background-repeat: repeat;
 }
+
+/* Keep zine card text blocks white against the yellow field */
+.zine-card-content {
+  background: var(--color-white);
+}
