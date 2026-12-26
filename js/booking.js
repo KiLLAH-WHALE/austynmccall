@@ -159,7 +159,7 @@
     if (CONFIG.mode === 'mailto') {
       const url = buildMailtoUrl();
       if (confirmTextEl) {
-        confirmTextEl.textContent = 'one last step: send the email that just opened in your mail app.',;
+        confirmTextEl.textContent = 'one last step: send the email that just opened in your mail app.';
       }
       if (confirmLinkEl) {
         confirmLinkEl.href = url;
