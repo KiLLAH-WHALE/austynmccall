@@ -1057,8 +1057,8 @@ p {
   .corner-nav-social { top: 40px; }
 }
 
-/* Variant: display type stays Poppins; UI/body runs on Space Grotesk */
-.corner-nav-title,
+/* Variant: marquee + booking questions stay Poppins (display anchor);
+   wordmark, UI and body run on Space Grotesk */
 .marquee-item,
 .booking-question {
   font-family: var(--font-display);
