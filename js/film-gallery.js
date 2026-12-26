@@ -26,6 +26,12 @@
       img.alt = image.alt;
       img.loading = 'lazy';
       img.decoding = 'async';
+      if (image.width && image.height) {
+        // intrinsic dimensions reserve the aspect ratio before load:
+        // no collapsed cards, no layout shift as photos arrive
+        img.width = image.width;
+        img.height = image.height;
+      }
       
       figure.appendChild(img);
       fragment.appendChild(figure);
