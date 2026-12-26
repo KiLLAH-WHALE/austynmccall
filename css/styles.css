@@ -1064,3 +1064,10 @@ p {
   font-family: var(--font-display);
 }
 
+
+/* ==========================================================================
+   Variant: white field everywhere - home hero included
+   ========================================================================== */
+.hero-section .section-background {
+  display: none;
+}
