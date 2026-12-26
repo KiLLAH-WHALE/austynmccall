@@ -1307,3 +1307,8 @@ html {
 .collage .gallery-item:hover img {
   transform: none;
 }
+@media (min-width: 1024px) {
+  .gallery-masonry.collage {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

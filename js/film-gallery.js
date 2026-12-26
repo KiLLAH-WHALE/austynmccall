@@ -8,8 +8,16 @@
   // Image list lives in js/film-images.js (shared with the homepage hero)
   const filmImages = typeof FILM_IMAGES !== 'undefined' ? FILM_IMAGES : [];
   
-  // Collage layout: landscape photos span both columns, portraits one;
-  // row spans reserve each photo's exact height so nothing overlaps
+  // Seeded pseudo-random, stable across resizes
+  function seeded(i, salt) {
+    const x = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  }
+
+  // Collage layout, deliberately disorganized: a seeded subset of photos
+  // (and every panorama) claim two columns, row spans carry extra air,
+  // and some cards tilt a degree or two. Gaps stay >= the grid gap so
+  // nothing overlaps.
   function sizeCollage() {
     const container = document.getElementById('film-gallery');
     if (!container || !container.classList.contains('collage')) return;
@@ -18,17 +26,22 @@
     const gap = parseFloat(style.columnGap) || 16;
     const colW = (container.clientWidth - gap * (cols - 1)) / cols;
     const rowUnit = 10;
-    Array.from(container.children).forEach((fig) => {
+    Array.from(container.children).forEach((fig, i) => {
       const img = fig.querySelector('img');
       const w = img.width || img.naturalWidth;
       const h = img.height || img.naturalHeight;
       if (!w || !h) return;
-      const span = cols > 1 && w >= h ? 2 : 1;
+      const panorama = w / h >= 1.8;
+      const span = cols > 1 && (panorama || seeded(i, 7) < 0.3) ? 2 : 1;
       const widthPx = span === 2 ? colW * 2 + gap : colW;
-      const contentH = widthPx * (h / w);
+      const air = 1 + seeded(i, 13) * 0.25;
+      const contentH = widthPx * (h / w) * air;
       const rowSpan = Math.max(1, Math.ceil((contentH + gap) / (rowUnit + gap)));
       fig.style.gridColumn = cols > 1 ? 'span ' + span : 'span 1';
       fig.style.gridRow = 'span ' + rowSpan;
+      fig.style.transform = seeded(i, 29) < 0.4
+        ? 'rotate(' + ((seeded(i, 23) - 0.5) * 3).toFixed(2) + 'deg)'
+        : '';
     });
   }
 
