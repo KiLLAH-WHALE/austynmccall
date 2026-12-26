@@ -4,7 +4,7 @@
  * The landing artwork shows first, then the film photography list
  * (js/film-images.js), crossfading and looping back to the landing image.
  *
- * - one image per DWELL_MS, hard cut between images (no fade)
+ * - one image per DWELL_MS, tiny fade between images (CSS owns the fade)
  * - the next image loads while the current one is still showing
  * - rotation pauses while the pointer is over, or focus is inside, the hero
  * - prefers-reduced-motion: no rotation at all (static landing image)

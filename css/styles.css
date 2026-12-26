@@ -539,22 +539,27 @@ p {
   opacity: 0;
 }
 
-/* Hero rotation: two stacked layers in place, hard cut between images
-   (no fade). js/hero-carousel.js drives the swap. */
+/* Hero rotation: one fixed frame for every image (js/hero-carousel.js).
+   Photos scale to fit inside the identical frame (contain - nothing is
+   cropped) with a tiny 150ms fade between swaps. Tweak the frame size
+   here; the carousel doesn't care.
+   Layers are absolutely positioned inside the frame: percentage heights
+   on grid items resolve against auto-sized rows, which overflows. */
 .hero-image-wrapper {
-  max-width: 90%;
+  position: relative;
+  width: min(90vw, 1200px);
+  height: 72vh;
   margin: 0 auto;
-  display: grid;
-  place-items: center;
 }
 
 .hero-layer {
-  grid-area: 1 / 1;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  max-height: 82vh;
+  height: 100%;
   object-fit: contain;
   opacity: 0;
+  transition: opacity 150ms ease;
 }
 
 .hero-layer.is-active {
