@@ -1159,6 +1159,7 @@ html {
 }
 
 .tattoo-carousel-ui {
+  background: var(--color-white);
   display: flex;
   align-items: center;
   justify-content: space-between;
