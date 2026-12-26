@@ -1116,3 +1116,17 @@ html {
   background: var(--color-text-primary);
   color: var(--color-bg-primary);
 }
+/* shop placeholder line + reserved tattoo photo slot */
+.page-placeholder {
+  max-width: 640px;
+  margin: 24vh auto 0;
+  text-align: center;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-relaxed);
+}
+
+.tattoo-images {
+  /* reserved for tattoo photography; empty until images arrive */
+  max-width: 900px;
+  margin: 0 auto;
+}
