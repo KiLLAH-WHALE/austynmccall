@@ -1064,3 +1064,13 @@ p {
   font-family: var(--font-display);
 }
 
+
+/* ==========================================================================
+   Variant: yellow field on every page
+   The home hero's pale-yellow texture, extended to the whole site.
+   ========================================================================== */
+body {
+  background-color: #f6f6c8;
+  background-image: url("../images/hero-bg.jpg");
+  background-repeat: repeat;
+}
