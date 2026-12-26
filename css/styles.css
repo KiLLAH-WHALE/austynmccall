@@ -1204,21 +1204,31 @@ html {
   background: var(--color-text-primary);
 }
 /* booking reveal: white square trigger + white-boxed flow */
-.booking-open {
-  display: grid;
-  place-items: center;
-  width: 7.5rem;
-  height: 7.5rem;
+/* booking reveal: rectangle trigger (next-button proportions); the panel
+   opens in the trigger's spot - button hides, panel takes its place */
+.booking-reveal {
   margin: var(--space-3xl) auto 0;
+  max-width: 760px;
+}
+
+.booking-open {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0.6rem 1.5rem;
   background: var(--color-white);
   border: 1px solid var(--color-text-primary);
   color: var(--color-text-primary);
   font-family: inherit;
   font-size: var(--font-size-sm);
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   text-transform: lowercase;
   cursor: pointer;
   transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.booking-close {
+  margin: 0 auto var(--space-xl);
 }
 
 .booking-open:hover,
@@ -1230,7 +1240,6 @@ html {
 .booking-panel {
   background: var(--color-white);
   border: 1px solid var(--color-border);
-  padding: var(--space-3xl) var(--space-lg);
-  margin: var(--space-2xl) auto 0;
-  max-width: 760px;
+  padding: var(--space-2xl) var(--space-lg) var(--space-3xl);
+  margin: 0;
 }

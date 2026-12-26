@@ -6,7 +6,7 @@
   <meta name="description" content="Tattoo photography and booking with Austyn McCall">
   <title>tattoo — austyn mccall</title>
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
-  <link rel="stylesheet" href="css/styles.css?v=23">
+  <link rel="stylesheet" href="css/styles.css?v=24">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -77,11 +77,13 @@
              <img class="booking-step-image" src="..." alt=""> above a
              step's question. -->
 
-        <button type="button" class="booking-open" id="booking-toggle" aria-expanded="false" aria-controls="booking-panel">booking</button>
+        <div class="booking-reveal">
+          <button type="button" class="booking-open" id="booking-toggle" aria-controls="booking-panel">booking</button>
 
-        <div class="booking-panel" id="booking-panel" hidden>
-          <noscript><style>#booking-panel { display: block !important; }</style></noscript>
-          <div class="booking-flow" id="booking-flow">
+          <div class="booking-panel" id="booking-panel" hidden>
+            <button type="button" class="booking-open booking-close" id="booking-close">close</button>
+            <noscript><style>#booking-panel { display: block !important; } #booking-toggle { display: none !important; }</style></noscript>
+            <div class="booking-flow" id="booking-flow">
           <div class="booking-step is-active" data-step="1">
             <label class="booking-question" for="booking-budget">what is your budget?</label>
             <input class="booking-input" type="text" id="booking-budget" name="budget" placeholder="enter amount" autocomplete="off">
@@ -119,6 +121,7 @@
           </noscript>
         </div>
         </div>
+        </div>
 
         <p class="visually-hidden" aria-live="polite" id="booking-status"></p>
       </div>
@@ -129,6 +132,6 @@
 
   <script src="js/main.js?v=3"></script>
   <script src="js/tattoo-carousel.js?v=1"></script>
-  <script src="js/booking.js?v=4"></script>
+  <script src="js/booking.js?v=5"></script>
 </body>
 </html>

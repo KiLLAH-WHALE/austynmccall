@@ -261,15 +261,21 @@
     });
 
     const toggle = document.getElementById('booking-toggle');
+    const closeBtn = document.getElementById('booking-close');
     const panel = document.getElementById('booking-panel');
-    if (toggle && panel) {
-      toggle.addEventListener('click', () => {
-        const willOpen = panel.hidden;
-        panel.hidden = !willOpen;
-        toggle.setAttribute('aria-expanded', String(willOpen));
-        toggle.textContent = willOpen ? 'close' : 'booking';
-        if (willOpen) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
+    if (toggle && closeBtn && panel) {
+      const open = () => {
+        panel.hidden = false;
+        toggle.hidden = true;
+        closeBtn.focus({ preventScroll: true });
+      };
+      const shut = () => {
+        panel.hidden = true;
+        toggle.hidden = false;
+        toggle.focus({ preventScroll: true });
+      };
+      toggle.addEventListener('click', open);
+      closeBtn.addEventListener('click', shut);
     }
 
     showStep(1);
