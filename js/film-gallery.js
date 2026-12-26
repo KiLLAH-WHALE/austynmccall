@@ -31,16 +31,21 @@
       const w = img.width || img.naturalWidth;
       const h = img.height || img.naturalHeight;
       if (!w || !h) return;
-      const panorama = w / h >= 1.8;
-      const span = cols > 1 && (panorama || seeded(i, 7) < 0.3) ? 2 : 1;
-      const widthPx = span === 2 ? colW * 2 + gap : colW;
-      const air = 1 + seeded(i, 13) * 0.25;
+      const ratio = w / h;
+      const panorama = ratio >= 1.8;
+      const superPanorama = cols >= 3 && ratio >= 2.6;
+      const span = cols === 1 ? 1
+        : superPanorama ? 3
+        : (panorama || seeded(i, 7) < 0.35) ? 2
+        : 1;
+      const widthPx = span * colW + (span - 1) * gap;
+      const air = 1 + seeded(i, 13) * 0.35;
       const contentH = widthPx * (h / w) * air;
       const rowSpan = Math.max(1, Math.ceil((contentH + gap) / (rowUnit + gap)));
       fig.style.gridColumn = cols > 1 ? 'span ' + span : 'span 1';
       fig.style.gridRow = 'span ' + rowSpan;
-      fig.style.transform = seeded(i, 29) < 0.4
-        ? 'rotate(' + ((seeded(i, 23) - 0.5) * 3).toFixed(2) + 'deg)'
+      fig.style.transform = seeded(i, 29) < 0.5
+        ? 'rotate(' + ((seeded(i, 23) - 0.5) * 5).toFixed(2) + 'deg)'
         : '';
     });
   }
