@@ -790,7 +790,8 @@ p {
   overflow: hidden;
   transition: transform var(--transition-normal);
   break-inside: avoid;
-  margin-bottom: var(--space-md);
+  /* reset figure's default 40px side margins so cards fill the column */
+  margin: 0 0 var(--space-md);
   /* quiet placeholder while a photo decodes, so mid-load cards
      read as loading, not broken */
   background: rgba(0, 0, 0, 0.06);
@@ -1150,7 +1151,9 @@ html {
 /* tattoo photo carousels: fixed frame, crossfade, prev/next + dots */
 .tattoo-carousel .tattoo-carousel-track {
   position: relative;
-  height: 64vh;
+  /* same 3:4 frame as the shop and zines photos */
+  aspect-ratio: 3 / 4;
+  height: auto;
   overflow: hidden;
 }
 
