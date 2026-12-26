@@ -539,15 +539,27 @@ p {
   opacity: 0;
 }
 
+/* Hero rotation: two stacked layers crossfading in place (js/hero-carousel.js).
+   The fade duration here must match the feel of the DWELL_MS constant. */
 .hero-image-wrapper {
   max-width: 90%;
   margin: 0 auto;
+  display: grid;
+  place-items: center;
 }
 
-.hero-image-wrapper img {
+.hero-layer {
+  grid-area: 1 / 1;
   width: 100%;
   height: auto;
+  max-height: 82vh;
   object-fit: contain;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.hero-layer.is-active {
+  opacity: 1;
 }
 
 /* ==========================================================================

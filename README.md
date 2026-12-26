@@ -212,7 +212,9 @@ Uses modern CSS (custom properties, grid, flexbox) with graceful degradation.
 
 ### Adding Film Photos
 
-Edit `js/film-gallery.js` and add entries to the `filmImages` array:
+Edit `js/film-images.js` and add entries to the `FILM_IMAGES` array - this
+list is shared by the film gallery and the homepage hero rotation
+(`js/hero-carousel.js` controls the hero's dwell time and behavior):
 
 ```javascript
 const filmImages = [
