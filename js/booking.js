@@ -260,6 +260,18 @@
       btn.addEventListener('click', advance);
     });
 
+    const toggle = document.getElementById('booking-toggle');
+    const panel = document.getElementById('booking-panel');
+    if (toggle && panel) {
+      toggle.addEventListener('click', () => {
+        const willOpen = panel.hidden;
+        panel.hidden = !willOpen;
+        toggle.setAttribute('aria-expanded', String(willOpen));
+        toggle.textContent = willOpen ? 'close' : 'booking';
+        if (willOpen) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    }
+
     showStep(1);
   }
 
