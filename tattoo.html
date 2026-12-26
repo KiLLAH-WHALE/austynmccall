@@ -6,7 +6,7 @@
   <meta name="description" content="Tattoo photography and booking with Austyn McCall">
   <title>tattoo — austyn mccall</title>
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
-  <link rel="stylesheet" href="css/styles.css?v=20">
+  <link rel="stylesheet" href="css/styles.css?v=21">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -35,10 +35,34 @@
 
         <div class="tattoo-images" id="tattoo-images">
           <div class="gallery-masonry">
-            <figure class="gallery-item"><img src="images/tattoo-back-script-dragonfly.jpg" alt="fine-line tattoo of ornate script lettering running down the back beside a dragonfly line drawing" loading="lazy" decoding="async"></figure>
-            <figure class="gallery-item"><img src="images/tattoo-calligraphy-detail.jpg" alt="close detail of fine-line calligraphy flourishes and letter strokes on skin" loading="lazy" decoding="async"></figure>
-            <figure class="gallery-item"><img src="images/tattoo-hope-script-side.jpg" alt="black script tattoo of the word 'Hope' with fine flourish linework around the side" loading="lazy" decoding="async"></figure>
-            <figure class="gallery-item"><img src="images/tattoo-script-lettering-close.jpg" alt="close view of ornate black script lettering with flourish linework across the torso" loading="lazy" decoding="async"></figure>
+            <figure class="gallery-item tattoo-carousel" data-carousel>
+              <div class="tattoo-carousel-track">
+                <img class="is-active" src="images/tattoo-back-script-dragonfly.jpg" alt="fine-line tattoo of ornate script lettering running down the back beside a dragonfly line drawing" loading="lazy" decoding="async">
+                <img src="images/tattoo-calligraphy-detail.jpg" alt="close detail of fine-line calligraphy flourishes and letter strokes on skin" loading="lazy" decoding="async">
+              </div>
+              <div class="tattoo-carousel-ui">
+                <button type="button" class="tattoo-carousel-btn" data-dir="-1" aria-label="previous photo">&#8249;</button>
+                <div class="tattoo-carousel-dots">
+                  <button type="button" class="tattoo-carousel-dot is-active" aria-label="photo 1"></button>
+                  <button type="button" class="tattoo-carousel-dot" aria-label="photo 2"></button>
+                </div>
+                <button type="button" class="tattoo-carousel-btn" data-dir="1" aria-label="next photo">&#8250;</button>
+              </div>
+            </figure>
+            <figure class="gallery-item tattoo-carousel" data-carousel>
+              <div class="tattoo-carousel-track">
+                <img class="is-active" src="images/tattoo-hope-script-side.jpg" alt="black script tattoo of the word 'Hope' with fine flourish linework around the side" loading="lazy" decoding="async">
+                <img src="images/tattoo-script-lettering-close.jpg" alt="close view of ornate black script lettering with flourish linework across the torso" loading="lazy" decoding="async">
+              </div>
+              <div class="tattoo-carousel-ui">
+                <button type="button" class="tattoo-carousel-btn" data-dir="-1" aria-label="previous photo">&#8249;</button>
+                <div class="tattoo-carousel-dots">
+                  <button type="button" class="tattoo-carousel-dot is-active" aria-label="photo 1"></button>
+                  <button type="button" class="tattoo-carousel-dot" aria-label="photo 2"></button>
+                </div>
+                <button type="button" class="tattoo-carousel-btn" data-dir="1" aria-label="next photo">&#8250;</button>
+              </div>
+            </figure>
             <figure class="gallery-item"><img src="images/tattoo-pickhammer-calf.jpg" alt="blackwork tattoo of a pickhammer with stipple shading on the lower leg" loading="lazy" decoding="async"></figure>
             <figure class="gallery-item"><img src="images/tattoo-scissors-thigh.jpg" alt="blackwork tattoo of open scissors with soft shading on the thigh" loading="lazy" decoding="async"></figure>
             <figure class="gallery-item"><img src="images/tattoo-sword-ring-chest.jpg" alt="blackwork tattoo of a sword pinned inside a toothed ring on the chest" loading="lazy" decoding="async"></figure>
@@ -99,6 +123,7 @@
   </main>
 
   <script src="js/main.js?v=3"></script>
+  <script src="js/tattoo-carousel.js?v=1"></script>
   <script src="js/booking.js?v=3"></script>
 </body>
 </html>
