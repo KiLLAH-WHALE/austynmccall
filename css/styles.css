@@ -1079,3 +1079,28 @@ body {
 .zine-card-content {
   background: var(--color-white);
 }
+/* ==========================================================================
+   Scrollbars: consistent gutter + field-blending chrome
+   - scrollbar-gutter reserves the gutter on every page, so pages with and
+     without scrollbars lay out identically (no side-shift when toggling)
+   - transparent track lets the page field show through instead of the
+     browser's white stripe; thumb stays a quiet gray
+   ========================================================================== */
+html {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.28) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 6px;
+}
