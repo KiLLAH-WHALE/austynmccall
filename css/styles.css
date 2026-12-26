@@ -1064,9 +1064,3 @@ p {
   font-family: var(--font-display);
 }
 
-/* Role split: Grotesk speaks in fragments (wordmark, corners, labels);
-   prose runs on Poppins, the site's original paragraph voice */
-.bio-text,
-.contact-text {
-  font-family: var(--font-display);
-}
