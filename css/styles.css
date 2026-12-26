@@ -904,8 +904,7 @@ p {
 }
 
 .booking-input:focus-visible {
-  outline: 2px solid var(--color-text-primary);
-  outline-offset: 4px;
+  outline: none; /* the caret marks focus for a text input */
 }
 
 .booking-input--error {
@@ -916,11 +915,7 @@ p {
   opacity: 0.5;
 }
 
-.booking-hint {
-  font-size: var(--font-size-xs);
-  letter-spacing: 0.05em;
-  opacity: 0.5;
-}
+
 
 .booking-error {
   margin-top: var(--space-xl);
@@ -1103,4 +1098,24 @@ html {
 ::-webkit-scrollbar-thumb {
   background: rgba(0, 0, 0, 0.28);
   border-radius: 6px;
+}
+
+/* the tappable lowercase next/submit button */
+.booking-next {
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--color-text-primary);
+  background: transparent;
+  border: 1px solid var(--color-text-primary);
+  padding: 0.6rem 1.5rem;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.booking-next:hover,
+.booking-next:focus-visible {
+  background: var(--color-text-primary);
+  color: var(--color-bg-primary);
 }
