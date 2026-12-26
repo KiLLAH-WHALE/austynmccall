@@ -56,6 +56,20 @@ Then open http://localhost:8000
 > the booking flow can be tested locally, and sends `no-store` so edits show
 > up immediately.
 
+### Dev tooling
+
+```bash
+tools/serve.sh 8000     # start a dev server, PID tracked in .run/
+tools/stop.sh 8000      # stop it by PID (never by pattern)
+python3 tools/check.py  # guardrails: js syntax, css balance, assets, versions, structure
+```
+
+`check.py` also runs as a pre-commit hook and in CI (`.github/workflows/check.yml`).
+Parallel design copies and their ports: `docs/variants.md`. Adding photos
+(inbox, names, swap-in, dimensions): `docs/adding-photos.md`.
+When inspecting through the in-app browser, close stale tabs first — they
+serve old CSS and mislead diagnosis.
+
 ### Deploy to Netlify
 
 1. Push this folder to a Git repository (GitHub, GitLab, Bitbucket)
