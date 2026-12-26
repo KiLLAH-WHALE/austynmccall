@@ -78,10 +78,10 @@
       const stepEl = currentStepEl();
       const question = stepEl?.querySelector('.booking-question')?.textContent || '';
       statusEl.textContent = step <= TOTAL_QUESTIONS
-        ? `Step ${step} of ${TOTAL_QUESTIONS}: ${question}`
+        ? `step ${step} of ${TOTAL_QUESTIONS}: ${question}`
         : (CONFIG.mode === 'mailto'
-            ? 'Email draft opened. Send it from your mail app to complete your booking request.'
-            : 'Your response has been submitted.');
+            ? 'email draft opened. send it from your mail app to complete your booking request.'
+            : 'your response has been submitted.');
     }
   }
 
@@ -159,7 +159,7 @@
     if (CONFIG.mode === 'mailto') {
       const url = buildMailtoUrl();
       if (confirmTextEl) {
-        confirmTextEl.textContent = 'One last step: send the email that just opened in your mail app.';
+        confirmTextEl.textContent = 'one last step: send the email that just opened in your mail app.',;
       }
       if (confirmLinkEl) {
         confirmLinkEl.href = url;
@@ -169,7 +169,7 @@
       openMailto(url);
     } else {
       if (confirmTextEl) {
-        confirmTextEl.textContent = 'Your response has been submitted.';
+        confirmTextEl.textContent = 'your response has been submitted.';
       }
       if (confirmLinkEl) {
         confirmLinkEl.hidden = true;
@@ -193,7 +193,7 @@
     const placeholder = input ? input.placeholder : '';
     if (input) {
       input.disabled = true;
-      input.placeholder = 'Submitting…';
+      input.placeholder = 'submitting…';
     }
 
     const body = new URLSearchParams(state.answers);
@@ -213,7 +213,7 @@
       showConfirmation();
     } catch (error) {
       console.error('Booking submission error:', error);
-      showError(`Something went wrong sending your response. Please try again — or email ${CONFIG.email} directly.`);
+      showError(`something went wrong sending your response. please try again — or email ${CONFIG.email} directly.`);
 
       if (input) {
         input.disabled = false;
@@ -254,6 +254,10 @@
       input.addEventListener('input', () => {
         input.classList.remove('booking-input--error');
       });
+    });
+
+    document.querySelectorAll('.booking-next').forEach((btn) => {
+      btn.addEventListener('click', advance);
     });
 
     showStep(1);
