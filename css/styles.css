@@ -955,3 +955,84 @@ p {
 .delay-3 { animation-delay: 300ms; }
 .delay-4 { animation-delay: 400ms; }
 .delay-5 { animation-delay: 500ms; }
+/* ==========================================================================
+   Corner navigation (variant)
+   Pinned corner links, floating masthead, socials under it, marquee in the
+   bottom-center slot. The old header/footer rules above are unused here.
+   ========================================================================== */
+.corner-nav-title {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 17px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.02em;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  z-index: var(--z-header);
+}
+
+.corner {
+  position: fixed;
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  padding: 6px 4px;
+  z-index: var(--z-header);
+}
+
+.corner:hover,
+.corner--active {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.corner-tl { top: 14px; left: 22px; }
+.corner-tr { top: 14px; right: 22px; }
+.corner-bl { bottom: 14px; left: 22px; }
+.corner-br { bottom: 14px; right: 22px; }
+
+.corner-nav-social {
+  position: fixed;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--space-md);
+  z-index: var(--z-header);
+}
+
+.corner-nav-social .icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.6;
+  transition: opacity var(--transition-fast);
+}
+
+.corner-nav-social a:hover .icon {
+  opacity: 1;
+}
+
+.corner-marquee {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(46vw, 520px);
+  overflow: hidden;
+  z-index: var(--z-header);
+}
+
+@media (max-width: 700px) {
+  .corner { font-size: 11px; }
+  .corner-tl { left: 12px; }
+  .corner-tr { right: 12px; }
+  .corner-bl { left: 12px; }
+  .corner-br { right: 12px; }
+  .corner-marquee { width: 62vw; }
+  .corner-nav-social { top: 40px; }
+}
